@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jobfinder"
+version = "0.1.0"
+description = "Local profile-aware job storage"
+requires-python = ">=3.12"
+dependencies = ["sqlalchemy>=2.0.44,<2.1", "pydantic>=2.12,<3"]
+
+[project.scripts]
+jobfinder = "jobfinder.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=9,<10", "ruff>=0.14,<1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP"]

@@ -1,0 +1,1 @@
+"""Validated, versioned storage contracts."""
